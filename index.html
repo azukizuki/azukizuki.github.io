@@ -1,11 +1,443 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5; url=https://azukizuki.github.io/azukizuki/">
-    <title>Redirecting...</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>azuki Portfolio</title>
+<meta name="description" content="Unity / クライアントエンジニア azuki のポートフォリオ。ゲーム・AR・VisionOSアプリのクライアント基盤、CI/CD、サーバー連携。">
+<meta property="og:title" content="azuki Portfolio">
+<meta property="og:description" content="ゲームとXRのクライアント基盤をつくるUnityエンジニア">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azukizuki.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@4zukizuki">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='12' ry='10' fill='%239b1f3a'/%3E%3Cellipse cx='12' cy='13' rx='3.5' ry='2' fill='%23fff' opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior engineer's portfolio, confident and calm
+   IDEA a Unity Timeline window: career as tracks and clips, a playhead at "now"
+   PICTURE full-width timeline 2018-2026, main-job track + side-job tracks, in the hero band
+   COLOUR azuki red field #9b1f3a, anko ink #22121a, white ground, kinako yellow #ffc93c accent
+   TYPE Outfit 700/800 for latin + numerals, Zen Kaku Gothic New for Japanese
+   LAYOUT laptop: title row (name left, status right) then timeline full width; phone: stacked, timeline scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b10);--ink:light-dark(#22121a,#f6eef1);--sub:light-dark(#6b5560,#b9a5ad);--line:light-dark(#eadfe3,#33222a);--panel:light-dark(#fbf6f8,#1e1218);--azuki:#9b1f3a;--azuki-d:#6e1228;--kinako:#ffc93c;--link:light-dark(#9b1f3a,#ff8aa3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.en{font-family:Outfit,"Zen Kaku Gothic New",system-ui,sans-serif}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:8px}
+h3{font-size:18px;font-weight:700}
+.lead{color:var(--sub);margin:0 0 32px;max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--azuki);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .logo{font:800 20px/1 Outfit,sans-serif;color:#fff;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .logo i{width:18px;height:14px;border-radius:50%;background:#fff;opacity:.9;display:inline-block}
+nav a.n{color:#fff;text-decoration:none;font-size:14px;opacity:.85}
+nav a.n:hover{opacity:1;text-decoration:underline}
+
+/* hero */
+.hero{background:var(--azuki);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.hero h1{font:800 clamp(56px,9vw,112px)/1 Outfit,sans-serif;letter-spacing:-.04em}
+.hero .role{font-size:clamp(18px,2vw,24px);font-weight:700;margin:14px 0 0;line-height:1.4}
+.hero .intro{margin:12px 0 0;opacity:.88;max-width:52ch}
+.status{background:var(--azuki-d);border-radius:14px;padding:20px 22px;display:grid;gap:12px}
+.status .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.status .row:last-of-type{border-bottom:0;padding-bottom:0}
+.status .k{font-size:13px;opacity:.75}
+.status .v{font-weight:700;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--kinako);color:#22121a;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+
+/* timeline (Unity Timeline window) */
+.tlbox{background:#1f1218;border-radius:14px 14px 0 0;padding:14px 0 18px;box-shadow:0 -1px 0 rgba(255,255,255,.08) inset}
+.tlhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 18px 10px;font-size:13px;color:#c9b6be;flex-wrap:wrap}
+.tlhead b{color:#fff;font:700 14px Outfit,sans-serif}
+.tlscroll{overflow-x:auto;padding:0 18px}
+.tl{min-width:820px;display:grid;grid-template-columns:92px minmax(0,1fr);row-gap:6px;position:relative}
+.tl .lab{font-size:12px;color:#c9b6be;display:flex;align-items:center;padding-right:10px;line-height:1.2}
+.tl .track{position:relative;height:38px;background:rgba(255,255,255,.04);border-radius:6px}
+.tl .ruler{height:22px;background:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.tick{position:absolute;bottom:4px;font:500 12px Outfit,sans-serif;color:#c9b6be;transform:translateX(4px)}
+.tick::before{content:"";position:absolute;left:-4px;bottom:-4px;width:1px;height:10px;background:rgba(255,255,255,.3)}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:5px;padding:0 9px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;color:#22121a;text-decoration:none}
+.clip small{font:500 11px Outfit,sans-serif;opacity:.7}
+.clip.main{background:#fff}
+.clip.now{background:var(--kinako)}
+.clip.side{background:#e9a3b3}
+.clip.edu{background:transparent;border:1.5px dashed #e9a3b3;color:#f3c9d3}
+.clip.fade{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.playhead{position:absolute;top:0;bottom:-6px;width:2px;background:var(--kinako);pointer-events:none}
+.playhead::before{content:"NOW";position:absolute;top:-2px;right:4px;font:700 11px Outfit,sans-serif;color:#22121a;background:var(--kinako);padding:1px 6px;border-radius:3px}
+.tlnote{font-size:12px;color:#c9b6be;padding:10px 18px 0;margin:0}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.work .co{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.work .co span:last-child{font-family:Outfit,sans-serif;white-space:nowrap}
+.work p{margin:0;font-size:15px}
+.work.feature{background:var(--panel);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--azuki) 10%,transparent);color:var(--link);white-space:nowrap}
+
+/* strengths */
+.strengths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.str{padding:22px 22px 8px 0}
+.str+.str{padding-left:22px;border-left:1px solid var(--line)}
+.str .num{font:800 44px/1 Outfit,sans-serif;color:var(--azuki);letter-spacing:-.03em}
+:root[data-theme=dark] .str .num{color:#ff8aa3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .str .num{color:#ff8aa3}}
+.str p{margin:8px 0 0;font-size:15px;color:var(--sub)}
+.str h3{margin-top:12px}
+
+/* career list */
+.career{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
+.job{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.job .when{font:500 14px Outfit,sans-serif;color:var(--sub);white-space:nowrap;padding-top:2px}
+.job ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.job li{margin:2px 0}
+.job .type{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--sub);font-weight:500;white-space:nowrap}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.skills h3{font-size:15px;padding-bottom:8px;border-bottom:2px solid var(--azuki);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.chip.hi{background:var(--azuki);color:#fff;border-color:var(--azuki)}
+.chip.lo{color:var(--sub);border-style:dashed}
+.legend{font-size:13px;color:var(--sub);margin-top:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* oss */
+.oss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.repo:hover{border-color:var(--azuki)}
+.repo b{font:700 17px Outfit,sans-serif;overflow-wrap:anywhere;color:var(--link)}
+.repo p{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--sub)}
+.repo .meta{font:500 13px Outfit,sans-serif;color:var(--sub);white-space:nowrap}
+
+/* writing */
+.writing{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 0;font-size:15px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:baseline}
+.list li span{font:500 12.5px Outfit,sans-serif;color:var(--sub);white-space:nowrap}
+.list a{color:var(--ink);text-decoration:none}
+.list a:hover{color:var(--link);text-decoration:underline}
+.sub{font-size:15px;color:var(--sub);margin:28px 0 8px;font-weight:700}
+.sub:first-child{margin-top:0}
+details summary{cursor:pointer;color:var(--link);font-size:15px;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* contact */
+.contact{background:var(--azuki);color:#fff}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{opacity:.9;max-width:52ch}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-radius:12px;background:var(--azuki-d);color:#fff;text-decoration:none;font-weight:700}
+.links a span{font:500 14px Outfit,sans-serif;opacity:.75;overflow-wrap:anywhere;text-align:right}
+.links a:hover{background:#4f0c1c}
+footer{background:var(--azuki-d);color:#f3c9d3;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px)}
+
+@media(max-width:960px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.skills,.strengths{grid-template-columns:repeat(2,minmax(0,1fr))}.str:nth-child(3){padding-left:0;border-left:0}.writing{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero-top,.career,.contact-grid,.oss{grid-template-columns:minmax(0,1fr)}.career{gap:0}}
+@media(max-width:600px){.works,.skills,.strengths{grid-template-columns:minmax(0,1fr)}.work.feature{grid-column:auto}.str,.str+.str{padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:18px}nav a.n{display:none}.job{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-    <p>リダイレクトしています...</p>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>azuki</a>
+    <a class="n" href="#works">Works</a>
+    <a class="n" href="#career">Career</a>
+    <a class="n" href="#skills">Skills</a>
+    <a class="n" href="#oss">OSS</a>
+    <a class="n" href="#writing">Writing</a>
+    <a class="btn" href="#contact" style="min-height:36px;padding:0 16px;font-size:14px">お仕事のご相談</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>azuki</h1>
+        <p class="role">ゲームとXRのクライアント基盤をつくる<br>Unityエンジニア</p>
+        <p class="intro">ソーシャルゲーム、ARアプリ、WebGLライブゲーム、VisionOSアプリまで。AssetBundle配信やマスタデータ、通信、CI/CDといった、何年もの運用に耐える土台づくりを得意としています。</p>
+      </div>
+      <div class="status">
+        <div class="row"><span class="k">現在</span><span class="v">IRIAM <span class="en" style="font-weight:500;opacity:.75">2026.08〜</span></span></div>
+        <div class="row"><span class="k">経験</span><span class="v en">Unity 8年以上</span></div>
+        <div class="row"><span class="k">拠点</span><span class="v">日本・リモート中心</span></div>
+        <div class="row"><span class="k">副業</span><span class="v" style="color:var(--kinako)">開発案件を受付中</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
+          <a class="btn" href="#contact">相談する</a>
+          <a class="btn ghost" href="https://github.com/azukizuki">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tlbox" aria-label="経歴タイムライン">
+      <div class="tlhead"><b>Career.timeline</b><span>白: 本業　桃: 副業　点線: 講師</span></div>
+      <div class="tlscroll">
+        <div class="tl" id="tl"></div>
+      </div>
+      <p class="tlnote">Fondi、SWEAT / NEWL の副業は期間非公開のため一覧のみに掲載しています。</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="works">
+  <div class="wrap">
+    <h2>Works</h2>
+    <p class="lead">関わってきた主なプロダクト。アウトゲームから通信・配信基盤、サーバー、CI/CDまで、クライアントを中心に横断して担当してきました。</p>
+    <div class="works">
+      <article class="work feature">
+        <div class="co"><span>Graffity</span><span>2020 – 2026</span></div>
+        <h3>LeapTrigger（日本版・US版）</h3>
+        <p>マルチプレイARシューティング。クライアントのリードとして進行管理から課金、リソース基盤、アウトゲーム・インゲーム、CI/CDまでを担当。PhotonFusion上に社内のマルチプレイAR開発基盤も整理しました。</p>
+        <div class="tags"><span class="tag">AR</span><span class="tag">Photon Fusion</span><span class="tag">Unity IAP</span><span class="tag">CI/CD</span><span class="tag">リード</span></div>
+        <a href="https://leaptrigger.com/jp" style="font-size:14px">leaptrigger.com</a>
+      </article>
+      <article class="work">
+        <div class="co"><span>Graffity × docomo</span><span>XR City</span></div>
+        <h3>LOST ANIMAL PLANET</h3>
+        <p>ほぼすべての基盤レイヤーを実装。AssetBundle配信、マスタデータ、アウトゲーム、サーバー間通信、サーバー実装まで。</p>
+        <div class="tags"><span class="tag">AssetBundle</span><span class="tag">gRPC</span><span class="tag">Server</span></div>
+        <a href="https://xrcity.docomo.ne.jp/contents/lostanimalplanet/" style="font-size:14px">紹介ページ</a>
+      </article>
+      <article class="work">
+        <div class="co"><span>Graffity × Mirrativ</span><span>ライブゲーム</span></div>
+        <h3>バブラッシュ!</h3>
+        <p>モバイル上で動くWebGLのライブゲーム。WebGL最適化、WebSocket通信基盤、ギフトロジック、アウトゲーム全般、CI/CD。</p>
+        <div class="tags"><span class="tag">WebGL</span><span class="tag">WebSocket</span><span class="tag">最適化</span></div>
+        <a href="https://twitter.com/mirrativ_jp/status/1579033952685158402" style="font-size:14px">告知ポスト</a>
+      </article>
+      <article class="work">
+        <div class="co"><span>CyberAgent</span><span>2019</span></div>
+        <h3>王子様に急接近AR</h3>
+        <p>ARKit / ARCoreで両OS対応のARアプリ。アプリ全般のロジック実装とCI/CD構築を担当し、CG WORLDや4Gamerにも開発者として掲載。</p>
+        <div class="tags"><span class="tag">ARKit</span><span class="tag">ARCore</span><span class="tag">Jenkins</span></div>
+        <a href="https://cgworld.jp/feature/201909-254-gcrest.html" style="font-size:14px">CG WORLD 記事</a>
+      </article>
+      <article class="work">
+        <div class="co"><span>DENDOH</span><span>2022 – 2024</span></div>
+        <h3>MOLZ</h3>
+        <p>アバター作成アプリのクライアント開発。全基盤の実装、PlayFabによるサーバーレス構成、マスタデータ配信、ビルドの高速化。</p>
+        <div class="tags"><span class="tag">PlayFab</span><span class="tag">設計</span><span class="tag">AssetBundle</span></div>
+      </article>
+      <article class="work">
+        <div class="co"><span>CyberAgent</span><span>2018 – 2020</span></div>
+        <h3>夢100・星鳴エコーズ</h3>
+        <p>運用タイトルと新規タイトルのアウトゲーム開発、イベント実装。cocos2d-x v3系タイトルの運用も経験。</p>
+        <div class="tags"><span class="tag">ソーシャルゲーム</span><span class="tag">cocos2d-x</span></div>
+        <a href="https://www.hoshinari.jp/" style="font-size:14px">星鳴エコーズ</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="strengths">
+      <div class="str"><div class="num">基盤</div><h3>運用に耐える土台</h3><p>AssetBundle配信、マスタデータ、Protoプラグインによるコード自動生成、MVRP設計。</p></div>
+      <div class="str"><div class="num">通信</div><h3>サーバーとつなぐ</h3><p>gRPC + YetAnotherHttpHandler、WebSocket、Photon。Rails / Goのサーバー実装も。</p></div>
+      <div class="str"><div class="num">CI/CD</div><h3>回る開発フロー</h3><p>Cloud Build依存で1時間超の確認フローを約10分へ。UIテストの自動実行も。</p></div>
+      <div class="str"><div class="num">育成</div><h3>チームを伸ばす</h3><p>1on1、採用、新卒研修、VR Professional Academy での外部講師。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="career" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Career</h2>
+    <p class="lead">本業でゲーム・XRのクライアント開発を続けながら、副業で複数のスタートアップの立ち上げと基盤づくりを支援してきました。</p>
+    <div class="career">
+      <div>
+        <div class="job"><div class="when">2026.08 –</div><div><h3>IRIAM</h3></div></div>
+        <div class="job"><div class="when">2020.04 – 2026.07</div><div><h3>Graffity 株式会社</h3>
+          <ul><li>クライアントサイドのリードエンジニアとして入社</li><li>Unity 2019〜Unity 6でソーシャルゲーム・AR・VisionProアプリを開発（PolySpatial）</li><li>Firebase Auth / FCM、Unity IAP、WebSocket、gRPC</li><li>Rails / Go によるサーバー開発、Terraform でのインフラ管理</li><li>GitHub Actions / GitLab CI でのレビュー必須化、デプロイ、QA進行の自動更新</li><li>.NET 9 製の開発支援ツール、Python製の社内Slack Bot</li></ul></div></div>
+        <div class="job"><div class="when">2018.04 – 2020.02</div><div><h3>CyberAgent 株式会社</h3>
+          <ul><li>ゲーム事業部で運用・新規タイトル、ARアプリを開発</li><li>Jenkins による Unity 自動ビルドの構築</li><li>新卒育成・研修、外部イベント登壇</li></ul></div></div>
+      </div>
+      <div>
+        <div class="job"><div class="when">2023.02 – 2025</div><div><h3>株式会社イグニス<span class="type">副業</span></h3><ul><li>モバイルゲームの基盤改修</li></ul></div></div>
+        <div class="job"><div class="when">2022.10 – 2024.02</div><div><h3>DENDOH<span class="type">副業</span></h3><ul><li>アバター作成アプリ MOLZ のクライアント開発</li></ul></div></div>
+        <div class="job"><div class="when">2022.02 – 2023.06</div><div><h3>Undesk, Inc.<span class="type">副業</span></h3><ul><li>バーチャルオフィスアプリ。Agora通話の検証、生産性の可視化、GitLab CIでのビルド自動化</li></ul></div></div>
+        <div class="job"><div class="when">2021 –</div><div><h3>VR Professional Academy<span class="type">講師</span></h3><ul><li>学生向け授業を不定期で担当</li></ul></div></div>
+        <div class="job"><div class="when">2020.03 – 2021.03</div><div><h3>Industry Technology<span class="type">副業</span></h3><ul><li>開発アドバイザー</li></ul></div></div>
+        <div class="job"><div class="when">2019.08 – 2020.03</div><div><h3>Graffity 株式会社<span class="type">副業</span></h3><ul><li>マルチプレイARシューティングの開発。ビルド確認を1時間超から約10分に短縮</li></ul></div></div>
+        <div class="job"><div class="when">期間非公開</div><div><h3>Fondi・SWEAT / NEWL<span class="type">副業</span></h3><ul><li>Fondi: 英会話プラットフォーム。Unity更新検証、Play Asset Delivery、ネイティブプラグイン</li><li>SWEAT / NEWL: フィットネスアプリを立ち上げからリリースまで、基盤とUIを実装</li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">業務で使ってきた技術を中心に。点線は業務外・検証のみのものです。</p>
+    <div class="skills">
+      <div><h3>言語</h3><div class="chips"><span class="chip hi">C#</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">Go</span><span class="chip">Swift</span><span class="chip">Java</span><span class="chip">Kotlin</span><span class="chip">Shell</span><span class="chip">Groovy</span><span class="chip">CoffeeScript</span><span class="chip lo">Rust</span><span class="chip lo">6502 asm</span></div></div>
+      <div><h3>エンジン・フレームワーク</h3><div class="chips"><span class="chip hi">Unity 5〜6</span><span class="chip">cocos2d-x v3</span><span class="chip">Ruby on Rails</span><span class="chip">Flask</span><span class="chip">.NET</span><span class="chip lo">Unreal Engine</span><span class="chip lo">DirectX 9〜11</span><span class="chip lo">OpenGL</span></div></div>
+      <div><h3>通信・XR・サービス</h3><div class="chips"><span class="chip hi">gRPC</span><span class="chip hi">Protocol Buffers</span><span class="chip">WebSocket</span><span class="chip">Photon / Fusion</span><span class="chip">AR Foundation</span><span class="chip">PolySpatial</span><span class="chip">Firebase</span><span class="chip">PlayFab</span><span class="chip">Agora</span></div></div>
+      <div><h3>インフラ・ツール</h3><div class="chips"><span class="chip hi">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Terraform</span><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span><span class="chip">Docker</span><span class="chip">Rider</span><span class="chip">Cursor</span><span class="chip">Figma</span></div></div>
+    </div>
+    <div class="legend"><span class="chip hi">主軸</span><span class="chip">業務経験</span><span class="chip lo">検証・趣味</span></div>
+  </div>
+</section>
+
+<section class="band" id="oss" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Open Source</h2>
+    <p class="lead">業務で生まれた課題を小さなツールにして公開しています。</p>
+    <div class="oss">
+      <a class="repo" href="https://github.com/azukizuki/yohkan"><b>yohkan</b><span class="meta">C# · ★4</span><p>Unity の Addressable Asset System をシンプルに扱うためのラッパー。</p></a>
+      <a class="repo" href="https://github.com/azukizuki/AppStoreConnectApiUtils"><b>AppStoreConnectApiUtils</b><span class="meta">Python · ★7</span><p>App Store Connect API の Python ラッパー。プロビジョニングプロファイル取得の自動化などに。</p></a>
+      <a class="repo" href="https://github.com/azukizuki/claude_code_stt_irodoritts"><b>claude_code_stt_irodoritts</b><span class="meta">Python</span><p>Claude Code と音声入出力（STT / TTS）を組み合わせる実験。</p></a>
+      <a class="repo" href="https://github.com/azukizuki/nes_sandbox"><b>nes_sandbox</b><span class="meta">Assembly</span><p>6502 アセンブラでファミコン向けプログラムを書く趣味の砂場。</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="writing">
+  <div class="wrap">
+    <h2>Writing &amp; Talks</h2>
+    <p class="lead">Qiita や会社ブログでの技術記事、勉強会での登壇、メディア掲載。</p>
+    <div class="writing">
+      <div>
+        <p class="sub">Qiita から抜粋</p>
+        <ul class="list">
+          <li><a href="https://qiita.com/AzuQiita/items/d73e67f280086e31a980">C#でProtocolBuffersのプラグインを書く</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/e00c5fbb0711c01d8ed6">結局Addressablesでリソースダウンロード・更新を行うにはどうしたら良いの？</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/c6ca7c372e53c8435753">PhotonFusionを使って初めてゲーム開発をする上で知っておくと嬉しいTips集</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/16ae1154e99c27731cb7">俺だってLinuxでゲーム開発したいんだよ! Linux版UnityEditorを実務で使ってみた</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/cc94f14a69215d15262c">AppStoreConnectAPIを使ってProvisioningProfileのダウンロードを自動化する</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/80f8c5a97791ade3c12f">Github上のアクティブなPullRequestがあるときにSlackに通知するBotを作った</a><span>Qiita</span></li>
+          <li><a href="https://qiita.com/AzuQiita/items/437da484d43558b7ee4e">会社でエンジニアブログ立ち上げて軌道に乗せるまでやった事</a><span>Qiita</span></li>
+        </ul>
+        <details>
+          <summary>ほかの記事を表示（Qiita 11本・会社ブログ 8本・寄稿 1本）</summary>
+          <ul class="list">
+            <li><a href="https://qiita.com/AzuQiita/items/354b40e2d32210474b82">UnityでAndroidのアプリをビルドする際にアイコンを漏れなく設定しておくコード</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/e0c9c8bdb47c6f4525fa">【Unity】FirebaseCloudMessagingでAndroid端末PushTokenが受信出来なかった件</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/50d220afdaa46343ccf5">PhotonFusionでRebuild Prefab TableをScriptから実行する方法</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/a1192e5bd8987493af17">[Unity] AddressableAssetSystemの同期読み込みを試す</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/5cce17def077e0720999">ARCore (Unity)で平面検知のモードを実行中に切り替える</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/47947135c2e8f43d7b5e">ARKit2 UnitySDKを入れた状態でIL2CPPビルドするとエラーが出た時のメモ</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/5dde21010d2aec246f83">UnityEditorが突然落ちた時のメモ (UI::Canvas::CaptureBatchFrame)</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/2cfae892f12582a0acef">Unityでレンダリングテクスチャを作る</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/5fc019dd6683150ee4b4">ArduinoでLEDテープを光らせて遊ぶ</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/822e382473e6c0db8237">DOTweenのコールバックをいくつか紹介</a><span>Qiita</span></li>
+            <li><a href="https://qiita.com/AzuQiita/items/35f43b8a5609f037bbef">slackをいつまでも見ないメンバーのためにLINEで通知するbotをお手軽に作る</a><span>Qiita</span></li>
+            <li><a href="https://blog.gcrest.com/archives/128">UnityでAR -ARCoreを使う-</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/328">AR技術者必見!最新ARSDK『6D.AI』で遊んでみた</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/600">iPhoneでリッチなAR体験！ARKitをUnityで使ってみた</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/913">綺麗な絵作りをしよう！PostProcessingStack V2で遊んでみた</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/1046">ARFoundationでARKitとARCoreのマルチプラットフォームARを試してみた</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/1013">UnityでARCoreのAugmentedImageを使って高精度マーカーARを楽しむ</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/1126">イケメンテックラボ第二弾　王子様に急接近ARリリースしました！</a><span>Blog</span></li>
+            <li><a href="https://blog.gcrest.com/archives/1172">「王子様に急接近AR」で使った技術について</a><span>Blog</span></li>
+            <li><a href="https://creator.game.cyberagent.co.jp/?p=6880">UniTips vol5 ARFoundationでモーションキャプチャを使ってみる</a><span>寄稿</span></li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <p class="sub">登壇</p>
+        <ul class="list">
+          <li><a href="https://unity-fully-understood.connpass.com/event/324346/">Unity CICD完全に理解した勉強会</a><span>connpass</span></li>
+          <li><a href="https://learning.unity3d.jp/8174/">運用プロダクトにおけるUITest運用の事例紹介</a><span>2021</span></li>
+          <li><a href="https://speakerdeck.com/azukizuki/roppongi-dot-unity-number-9-addressableassetsystemwopurodakutodeshi-tutemita">Roppongi.Unity #9 AddressableAssetSystemをプロダクトで使ってみた</a><span>Slides</span></li>
+          <li><a href="https://bcu30.jp/2019/booth/gcrest/">BCU30 マルチプラットフォームARアプリ開発事例</a><span>2019</span></li>
+        </ul>
+        <p class="sub">インタビュー・メディア</p>
+        <ul class="list">
+          <li><a href="https://note.com/graffity/n/nc306ad544b12">リードエンジニアが語る、Unity開発環境と組織体制の裏側</a><span>note</span></li>
+          <li><a href="https://www.4gamer.net/games/470/G047069/20190711065/">「王子様に急接近AR」体験レポート＆開発者コメント</a><span>4Gamer</span></li>
+          <li><a href="https://cgworld.jp/feature/201909-254-gcrest.html">王子様に会えるARアプリ『王子様に急接近AR』</a><span>CGWORLD</span></li>
+          <li><a href="https://cgworld.jp/magazine/cgw254.html">CG WORLD Vol.254 インタビュー掲載</a><span>雑誌</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact band" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>お仕事のご相談</h2>
+      <p>副業として開発案件をお受けしています。Unityクライアントの基盤設計、CI/CDの整備、AR・マルチプレイ、プロダクト立ち上げの支援など。月あたりの稼働時間はご相談ください。</p>
+      <a class="btn" href="https://twitter.com/4zukizuki">X でメッセージを送る</a>
+    </div>
+    <div class="links">
+      <a href="https://twitter.com/4zukizuki">X<span>@4zukizuki</span></a>
+      <a href="https://www.linkedin.com/in/kazuaki-terabayashi-2a99ba184/">LinkedIn<span>プロフィール</span></a>
+      <a href="https://github.com/azukizuki">GitHub<span>azukizuki</span></a>
+      <a href="https://qiita.com/AzuQiita">Qiita<span>AzuQiita</span></a>
+      <a href="https://speakerdeck.com/azukizuki">Speaker Deck<span>azukizuki</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© azuki</span><span>Hosted on GitHub Pages</span></div></footer>
+
+<script>
+{
+  const Y0 = 2018, Y1 = 2027;
+  const pos = (y, m) => ((y + (m - 1) / 12 - Y0) / (Y1 - Y0) * 100);
+  const NOW = pos(2026, 12.9);
+  const tracks = [
+    ["本業", [
+      { t: "CyberAgent", s: [2018, 4], e: [2020, 3], c: "main" },
+      { t: "Graffity", sub: "Client Lead", s: [2020, 4], e: [2026, 8], c: "main" },
+      { t: "IRIAM", s: [2026, 8], e: null, c: "now" }
+    ]],
+    ["副業 A", [
+      { t: "Graffity", s: [2019, 8], e: [2020, 4], c: "side" },
+      { t: "Undesk", s: [2022, 2], e: [2023, 7], c: "side" }
+    ]],
+    ["副業 B", [
+      { t: "Industry Tech", s: [2020, 3], e: [2021, 4], c: "side" },
+      { t: "DENDOH", sub: "MOLZ", s: [2022, 10], e: [2024, 3], c: "side" }
+    ]],
+    ["副業 C", [
+      { t: "イグニス", s: [2023, 2], e: [2025, 7], c: "side fade" }
+    ]],
+    ["講師", [
+      { t: "VR Professional Academy", sub: "不定期", s: [2021, 1], e: null, c: "edu" }
+    ]]
+  ];
+  let h = '<div class="lab"></div><div class="track ruler">';
+  for (let y = Y0; y < Y1; y++) h += `<span class="tick" style="left:${pos(y, 1)}%">${y}</span>`;
+  h += '</div>';
+  for (const [name, clips] of tracks) {
+    h += `<div class="lab">${name}</div><div class="track">`;
+    for (const k of clips) {
+      const a = pos(...k.s), b = k.e ? pos(...k.e) : NOW;
+      h += `<span class="clip ${k.c}" style="left:${a}%;width:calc(${b - a}% - 3px)" title="${k.t}">${k.t}${k.sub ? ` <small>${k.sub}</small>` : ''}</span>`;
+    }
+    h += '</div>';
+  }
+  h += `<div class="playhead" style="left:calc(92px + (100% - 92px) * ${NOW / 100})"></div>`;
+  document.getElementById('tl').innerHTML = h;
+}
+</script>
 </body>
 </html>
