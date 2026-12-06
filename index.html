@@ -115,10 +115,10 @@ nav a.n:hover{opacity:1;text-decoration:underline}
 .gdesc{font-size:13.5px;color:var(--sub);margin:-4px 0 12px;line-height:1.5}
 /* ai */
 .ai{background:#22121a;color:#f6eef1}
-.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start}
 .ai p{color:#d9c8cf;margin:0}
 .ai h2{color:#fff}
-.ai-list{display:grid;gap:12px}
+.ai-lead{max-width:62ch;margin:0 0 32px!important}
+.ai-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ai-item{display:block;padding:18px 22px;border-radius:12px;background:#2f1a24;border-left:4px solid var(--kinako);color:#f6eef1;text-decoration:none}
 a.ai-item:hover{background:#3a2130}
 .ai-item h3{font-size:17px;margin-bottom:6px;color:#fff}
@@ -155,9 +155,9 @@ details summary{cursor:pointer;color:var(--link);font-size:15px;padding:10px 0;m
 footer{background:var(--azuki-d);color:#f3c9d3;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px)}
 
-@media(max-width:960px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.writing{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.hero-top,.career,.contact-grid,.oss,.ai-grid{grid-template-columns:minmax(0,1fr)}.career{gap:0}}
-@media(max-width:600px){.works,.skills{grid-template-columns:minmax(0,1fr)}.work.feature{grid-column:auto}nav a.n{display:none}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.works,.ai-list{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.writing{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero-top,.career,.contact-grid,.oss{grid-template-columns:minmax(0,1fr)}.career{gap:0}}
+@media(max-width:600px){.works,.skills,.ai-list{grid-template-columns:minmax(0,1fr)}.work.feature{grid-column:auto}nav a.n{display:none}.job{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -182,12 +182,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div>
         <div class="name"><img class="avatar" src="https://avatars.githubusercontent.com/azukizuki?s=240" alt="azuki の GitHub アイコン" width="120" height="120"><h1>azuki</h1></div>
         <p class="role">モバイルゲームとXRの業界で、<br>基盤開発を中心にやってきたフルスタックエンジニアです</p>
-        <p class="intro">Unityのクライアントを軸に、Go・Ruby on Rails・PHPのサーバー、Terraformでのインフラ、CI/CDまで一通り担当してきました。日々の開発ではClaude CodeやCursorなどのAIツールを使い込み、プラグインも自作しています。</p>
+        <p class="intro">Unityのクライアントを軸に、Go・Ruby on Rails・PHPのサーバー、Terraformでのインフラ、CI/CDまで一通り担当してきました。業務でも個人でもClaude Codeをフル活用していて、Skillやプラグインも自作しています。</p>
       </div>
       <div class="status">
         <div class="row"><span class="k">現在</span><span class="v">IRIAM <span class="en" style="font-weight:500;opacity:.75">2026.08〜</span></span></div>
         <div class="row"><span class="k">領域</span><span class="v">クライアント / サーバー / インフラ</span></div>
-        <div class="row"><span class="k">AI</span><span class="v">Claude Code・Cursorを日常的に活用</span></div>
+        <div class="row"><span class="k">AI</span><span class="v">Claude Codeをフル活用</span></div>
         <div class="row"><span class="k">拠点</span><span class="v">日本・リモート中心</span></div>
         <div class="row"><span class="k">副業</span><span class="v" style="color:var(--kinako)">開発案件を受付中</span></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
@@ -286,21 +286,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div><h3>クライアント</h3><p class="gdesc">ゲーム・AR・visionOSアプリの基盤とUI</p><div class="chips"><span class="chip">Unity 5〜6</span><span class="chip">C#</span><span class="chip">cocos2d-x v3</span><span class="chip">AR Foundation</span><span class="chip">PolySpatial</span><span class="chip">Photon / Fusion</span><span class="chip">Agora</span><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">C</span><span class="chip lo">Unreal Engine</span><span class="chip lo">DirectX 9〜11</span><span class="chip lo">OpenGL</span><span class="chip lo">6502 asm</span></div></div>
       <div><h3>サーバー</h3><p class="gdesc">運用アプリのAPI、リアルタイム通信</p><div class="chips"><span class="chip">Go</span><span class="chip">Ruby on Rails</span><span class="chip">PHP</span><span class="chip">Python / Flask</span><span class="chip">.NET</span><span class="chip">gRPC</span><span class="chip">Protocol Buffers</span><span class="chip">WebSocket</span><span class="chip">Firebase</span><span class="chip">PlayFab</span><span class="chip">CoffeeScript</span><span class="chip lo">Rust</span></div></div>
       <div><h3>インフラ・CI/CD</h3><p class="gdesc">インフラ管理、ビルドとデプロイの自動化</p><div class="chips"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Shell</span><span class="chip">Groovy</span></div></div>
-      <div><h3>AI・開発ツール</h3><p class="gdesc">AIツールを前提にした開発フロー</p><div class="chips"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">MCP</span><span class="chip">Ollama</span><span class="chip">JetBrains IDE</span><span class="chip">Xcode</span><span class="chip">Android Studio</span><span class="chip">Figma</span><span class="chip">Miro</span></div></div>
+      <div><h3>AI・開発ツール</h3><p class="gdesc">AIツールを前提にした開発フロー</p><div class="chips"><span class="chip">Claude Code</span><span class="chip">Claude Code Skills</span><span class="chip">ローカルLLM</span><span class="chip">MCP</span><span class="chip">JetBrains IDE</span><span class="chip">Xcode</span><span class="chip">Android Studio</span><span class="chip">Figma</span><span class="chip">Miro</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="band ai" id="ai">
-  <div class="wrap ai-grid">
-    <div>
-      <h2>AI活用</h2>
-      <p>コードを書く、調べる、レビューする、ドキュメントをまとめる。日々の開発のほとんどの場面でAIツールを使っています。使うだけでなく、足りないものはプラグインやツールとして自作しています。</p>
-    </div>
+  <div class="wrap">
+    <h2>AI活用</h2>
+    <p class="ai-lead">2023年のGPT-4リリース当時からAIを使い始め、コーディングエージェントはClineが登場した頃から使っています。今はコードを書く、調べる、レビューする、論点をまとめるといった開発のほとんどの場面でClaude Codeを使い、精度を上げるためのSkillや足りない機能のプラグインも自作しています。</p>
     <div class="ai-list">
-      <div class="ai-item"><h3>Claude Code・Cursorで開発</h3><p>実装、調査、リファクタリング、レビューまで、AIコーディングツールを前提に開発を進めています。</p></div>
+      <div class="ai-item"><h3>Claude Codeを業務の中心に</h3><p>個人でもMaxプランを契約し、仕事も個人開発もClaude Codeが中心です。Unityのプロファイリングやメモリ削減、CIの不具合調査、リファクタリング、通信プロトコルの仕様と実装の突き合わせまで任せています。</p></div>
+      <div class="ai-item"><h3>Skillで出力の精度を上げる</h3><p>要件定義や論点の整理の進め方をSkillにまとめ、AIのアウトプットのぶれを減らしています。ゲームデザインの考え方をまとめたSkillで、Godotのブラウザゲームも試作しました。</p></div>
+      <a class="ai-item" href="https://github.com/azukizuki/godot-mcp"><h3>Godot × AI のR&D</h3><p>業務でGodot EngineとAIの相性を検証するR&Dを担当。MCPでAIからエディタを操作し、実行やデバッグ出力の取得まで試しました。</p><span>GitHub</span></a>
+      <div class="ai-item"><h3>ローカルLLMの検証</h3><p>手元のマシンで動かすローカルLLMにコードを書かせ、クラウドのモデルとどこまで置き換えられるかを検証しています。</p></div>
       <a class="ai-item" href="https://github.com/azukizuki/claude_code_stt_irodoritts"><h3>Claude Codeプラグインを自作</h3><p>応答をローカルの日本語TTS（Irodori-TTS）で読み上げるプラグインを公開。合成と再生は手元のMacで完結します。</p><span>GitHub ・ Qiita記事あり</span></a>
-      <a class="ai-item" href="https://github.com/azukizuki/godot-mcp"><h3>MCPでエンジンとつなぐ</h3><p>Godot向けMCPサーバーをフォークして、AIからエディタ起動や実行、デバッグ出力の取得を試しています。</p><span>GitHub</span></a>
+      <div class="ai-item"><h3>どこからでも開発</h3><p>スマホやデスクトップアプリからクラウドのClaude Codeに指示を出し、個人アプリを作っています。このサイトもClaude Codeで作りました。</p></div>
     </div>
   </div>
 </section>
@@ -385,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap contact-grid">
     <div>
       <h2>お仕事のご相談</h2>
-      <p>副業として開発案件をお受けしています。Unityクライアントの基盤設計、サーバー・インフラの実装、CI/CDの整備、AIツールを取り入れた開発フローづくり、プロダクト立ち上げの支援など。月あたりの稼働時間はご相談ください。</p>
+      <p>副業として開発案件をお受けしています。Unityクライアントの基盤設計、サーバー・インフラの実装、CI/CDの整備、Claude Codeを取り入れた開発フローづくり、プロダクト立ち上げの支援など。月あたりの稼働時間はご相談ください。</p>
       <a class="btn" href="https://twitter.com/4zukizuki">X でメッセージを送る</a>
     </div>
     <div class="links">
